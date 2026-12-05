@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5ece0">
+  <title>Trigu Casa Eleonora — pizzeria a Oristano (bozza)</title>
+  <meta name="description" content="Bozza non ufficiale preparata da Mockly. Pizzeria contemporanea e bar in via Parpaglia 6, Oristano.">
+  <link rel="icon" href="foto/logo.webp" type="image/webp">
+  <link rel="preload" href="fonts/dm-serif-display-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#contenuto">Salta al contenuto</a>
+  <p class="draft">Bozza non ufficiale preparata da Mockly: non è il sito ufficiale di Trigu Casa Eleonora.</p>
+
+  <header class="cover">
+    <div class="cover__words">
+      <h1>
+        <img class="cover__logo" src="foto/logo.webp" width="640" height="640" alt="Trigu Casa Eleonora">
+        <span class="sr">, pizzeria a Oristano</span>
+      </h1>
+      <p class="cover__welcome">Vi aspettiamo a Casa Eleonora.</p>
+      <p class="cover__what">Pizzeria contemporanea e bar, in via Parpaglia 6, nel centro di Oristano.</p>
+    </div>
+    <p class="cover__actions">
+      <a class="button" href="#prenota">Prenota un tavolo</a>
+      <a class="button button--line" href="#pizze">Le nostre pizze</a>
+    </p>
+    <!-- la pizza che gira: per aggiungerne una basta un bottone in .spin__thumbs (main.js lo legge) -->
+    <div class="spin">
+      <div class="spin__plate">
+        <div class="spin__roll">
+          <img class="spin__pizza" src="foto/giro-crema.webp" width="900" height="900" fetchpriority="high" alt="Una pizza rossa con ciuffi di crema gialla, vista dall&#39;alto">
+        </div>
+      </div>
+      <p class="spin__caption" aria-live="polite">Pomodoro e crema gialla</p>
+      <div class="spin__controls" hidden>
+        <div class="spin__thumbs" role="group" aria-label="Scegli la pizza">
+          <button type="button" class="spin__thumb" aria-pressed="true" data-src="foto/giro-crema.webp" data-caption="Pomodoro e crema gialla" data-alt="Una pizza rossa con ciuffi di crema gialla, vista dall&#39;alto"><img src="foto/giro-crema-144.webp" width="144" height="144" alt="Pomodoro e crema gialla"></button>
+          <button type="button" class="spin__thumb" aria-pressed="false" data-src="foto/giro-mortadella.webp" data-caption="Mortadella a rose e crema verde" data-alt="Una pizza con rose di mortadella e crema verde, vista dall&#39;alto"><img src="foto/giro-mortadella-144.webp" width="144" height="144" alt="Mortadella a rose e crema verde"></button>
+          <button type="button" class="spin__thumb" aria-pressed="false" data-src="foto/giro-margherita.webp" data-caption="Pomodoro, mozzarella e basilico" data-alt="Una pizza con pomodoro, mozzarella e foglie di basilico, vista dall&#39;alto"><img src="foto/giro-margherita-144.webp" width="144" height="144" alt="Pomodoro, mozzarella e basilico"></button>
+          <button type="button" class="spin__thumb" aria-pressed="false" data-src="foto/giro-stracciatella.webp" data-caption="Stracciatella al limone, rosmarino e anguilla affumicata" data-alt="Una pizza con stracciatella, crema verde e anguilla affumicata, vista dall&#39;alto"><img src="foto/giro-stracciatella-144.webp" width="144" height="144" alt="Stracciatella al limone, rosmarino e anguilla affumicata"></button>
+          <button type="button" class="spin__thumb" aria-pressed="false" data-src="foto/giro-viola.webp" data-caption="Base viola e cozze" data-alt="Una pizza dalla base viola con cozze, vista dall&#39;alto"><img src="foto/giro-viola-144.webp" width="144" height="144" alt="Base viola e cozze"></button>
+        </div>
+        <div class="spin__buttons">
+          <button type="button" class="button button--light" data-next>Cambia pizza</button>
+          <button type="button" class="button button--ghost" data-pause>Ferma</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="tiles" aria-hidden="true"></div>
+
+  <main id="contenuto">
+    <!-- ── La sala ── -->
+    <section class="room" aria-labelledby="casa-titolo">
+      <!-- l'arco di piatti, come sulla parete della sala -->
+      <svg class="plates" viewBox="0 0 600 185" aria-hidden="true">
+        <defs>
+          <g id="piatto">
+            <circle r="21" fill="#f5ece0"/>
+            <circle r="15" fill="none" stroke="#99462c" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle r="7" fill="#e3b463"/>
+          </g>
+          <g id="piatto2">
+            <circle r="17" fill="#e6d3b8"/>
+            <circle r="11" fill="none" stroke="#3f5560" stroke-width="3"/>
+            <circle r="4" fill="#3f5560"/>
+          </g>
+        </defs>
+        <use href="#piatto" x="32" y="160"/><use href="#piatto2" x="56" y="114"/><use href="#piatto" x="96" y="80"/>
+        <use href="#piatto2" x="143" y="55"/><use href="#piatto" x="192" y="39"/><use href="#piatto2" x="246" y="30"/>
+        <use href="#piatto" x="300" y="27"/><use href="#piatto2" x="354" y="30"/><use href="#piatto" x="408" y="39"/>
+        <use href="#piatto2" x="457" y="55"/><use href="#piatto" x="504" y="80"/><use href="#piatto2" x="544" y="114"/>
+        <use href="#piatto" x="568" y="160"/>
+      </svg>
+      <h2 id="casa-titolo">Entrate, siete a casa</h2>
+      <p class="lead">Archi in mattoni, piatti alle pareti e un bancone di piastrelle decorate. Sedetevi, vi portiamo il menu.</p>
+      <div class="room__photos">
+        <figure>
+          <div class="arch"><img src="foto/ingresso-640.webp" srcset="foto/ingresso-640.webp 640w, foto/ingresso.webp 1440w" sizes="(min-width: 56rem) 30vw, 90vw" width="1440" height="1800" loading="lazy" alt="La porta ad arco con il logo di Trigu Casa Eleonora sul vetro"></div>
+          <figcaption>La nostra porta</figcaption>
+        </figure>
+        <figure>
+          <div class="arch"><img class="pos-low" src="foto/tranci-sala-640.webp" srcset="foto/tranci-sala-640.webp 640w, foto/tranci-sala.webp 1440w" sizes="(min-width: 56rem) 40vw, 120vw" width="1440" height="1440" loading="lazy" alt="Tranci di pizza impilati, dietro la sala con gli archi in mattoni e i piatti alla parete"></div>
+          <figcaption>La sala</figcaption>
+        </figure>
+        <figure>
+          <div class="arch"><img class="pos-bottom" src="foto/bancone-640.webp" srcset="foto/bancone-640.webp 640w, foto/bancone.webp 792w" sizes="(min-width: 56rem) 30vw, 90vw" width="792" height="990" loading="lazy" alt="Una pizza sul tavolo davanti al bancone di piastrelle decorate"></div>
+          <figcaption>Il bancone</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── Il nome ── -->
+    <section class="name" aria-labelledby="nome-titolo">
+      <img class="plate name__plate" src="foto/mortadella-640.webp" srcset="foto/mortadella-640.webp 640w, foto/mortadella.webp 1198w" sizes="(min-width: 56rem) 36vw, 80vw" width="1198" height="1198" loading="lazy" alt="Una pizza con rose di mortadella tenuta in mano">
+      <div>
+        <h2 id="nome-titolo">Perché ci chiamiamo <em lang="sc">Trigu</em></h2>
+        <p>In sardo <i lang="sc">trigu</i> è il grano. Abbiamo scelto questo nome per celebrare la cultura umana e quella sarda.</p>
+        <svg class="ear" viewBox="0 0 60 220" aria-hidden="true"><path d="M30 218V30" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><ellipse cx="30" cy="20" rx="6" ry="16"/><ellipse cx="19" cy="46" rx="6" ry="14" transform="rotate(-34 19 46)"/><ellipse cx="41" cy="46" rx="6" ry="14" transform="rotate(34 41 46)"/><ellipse cx="19" cy="70" rx="6" ry="14" transform="rotate(-34 19 70)"/><ellipse cx="41" cy="70" rx="6" ry="14" transform="rotate(34 41 70)"/><ellipse cx="19" cy="94" rx="6" ry="14" transform="rotate(-34 19 94)"/><ellipse cx="41" cy="94" rx="6" ry="14" transform="rotate(34 41 94)"/><ellipse cx="19" cy="118" rx="6" ry="14" transform="rotate(-34 19 118)"/><ellipse cx="41" cy="118" rx="6" ry="14" transform="rotate(34 41 118)"/><ellipse cx="19" cy="142" rx="6" ry="14" transform="rotate(-34 19 142)"/><ellipse cx="41" cy="142" rx="6" ry="14" transform="rotate(34 41 142)"/></g></svg>
+        <blockquote>
+          <p>«Se tu potessi capire un singolo chicco di grano, moriresti di meraviglia.»</p>
+          <footer>Martin Lutero, la frase che apre il nostro menu</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ── Le pizze ── -->
+    <section class="menu" id="pizze" aria-labelledby="pizze-titolo">
+      <div class="menu__head">
+        <h2 id="pizze-titolo">Le nostre pizze</h2>
+        <p class="lead">Scegliete con calma. Per sapere cosa c'è oggi chiamateci, e per gli allergeni chiedete a noi.</p>
+        <p class="todo">Bozza: elenco preso dal menu pubblicato su Instagram nel 2024, da confermare.</p>
+      </div>
+
+      <div class="menu__card">
+        <div class="plates-row">
+          <img class="plate" src="foto/patate-viola-640.webp" width="917" height="1146" loading="lazy" alt="Pizza con base verde e ciuffi viola">
+          <img class="plate" src="foto/prosciutto-640.webp" width="640" height="800" loading="lazy" alt="Una nostra pizza con il prosciutto">
+          <img class="plate" src="foto/melanzane-640.webp" width="1186" height="1483" loading="lazy" alt="Pizza con crema gialla e fette di melanzana">
+        </div>
+      <div class="menu__cols">
+        <div>
+          <h3>Le classiche</h3>
+          <dl>
+            <div><dt>Marinara</dt><dd>Salsa di pomodoro San Marzano D.O.P., origano, aglio, basilico, olio extravergine.</dd></div>
+            <div><dt>Cosacca</dt><dd>Salsa di pomodoro San Marzano D.O.P., pecorino sardo D.O.P., parmigiano reggiano D.O.P., basilico, olio extravergine.</dd></div>
+            <div><dt>Margherita</dt><dd>Salsa di pomodoro San Marzano D.O.P., fior di latte di Agerola, basilico, olio extravergine.</dd></div>
+            <div><dt>Napoli</dt><dd>Salsa di pomodoro San Marzano D.O.P., fior di latte di Agerola, capperi, acciughe, origano, basilico, olio aromatizzato con aglio.</dd></div>
+            <div><dt>Diavola</dt><dd>Salsa di pomodoro, fior di latte di Agerola, spianata piccante.</dd></div>
+            <div><dt>Sarda</dt><dd>Salsa di pomodoro, fior di latte di Agerola, salsiccia secca, pecorino sardo D.O.P.</dd></div>
+            <div><dt>Regina</dt><dd>Salsa di pomodoro, fior di latte di Agerola, prosciutto cotto, funghi, basilico.</dd></div>
+            <div><dt>4 formaggi <small>bianca</small></dt><dd>Fior di latte di Agerola, provola affumicata, gorgonzola, casizolu di Montiferru, pecorino sardo D.O.P.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Le speciali</h3>
+          <dl>
+            <div><dt>Monte Arci</dt><dd>Salsa di pomodoro, fior di latte di Agerola, melanzane, guanciale sardo, pecorino sardo.</dd></div>
+            <div><dt>Bonarcado 2.0</dt><dd>Salsa di pomodoro, fior di latte di Agerola, funghi, salsiccia fresca, casizolu.</dd></div>
+            <div><dt>Carmica</dt><dd>Salsa di pomodoro, fior di latte di Agerola, prosciutto cotto, pomodorini gialli e rossi, pesto genovese, parmigiano.</dd></div>
+            <div><dt>Ena <small>gialla</small></dt><dd>Crema di zafferano, fior di latte di Agerola, guanciale croccante, cipolle caramellate, stracciatella, olive taggiasche.</dd></div>
+            <div><dt>Villagrande</dt><dd>Salsa di pomodoro, fior di latte di Agerola, mozzarelline di bufala, prosciutto crudo, olive taggiasche, pomodorini, basilico.</dd></div>
+            <div><dt>Mortazza <small>bianca</small></dt><dd>Fior di latte di Agerola, mortadella, stracciatella, crema di pistacchi, granella di pistacchi.</dd></div>
+            <div><dt>Erveke <small>bianca</small></dt><dd>Fior di latte di Agerola, rucola, prosciutto di pecora, crema di pecorino.</dd></div>
+            <div><dt>Capo Mannu</dt><dd>Salsa di pomodoro, fior di latte di Agerola, rucola, bresaola di tonno, cipolle di Tropea, pomodorini.</dd></div>
+            <div><dt>Incontrau</dt><dd>Salsa di pomodoro, fior di latte di Agerola, stracciatella allo zafferano, guanciale croccante, gamberoni.</dd></div>
+            <div><dt>Mariermi <small>gialla</small></dt><dd>Crema di zafferano, fior di latte di Agerola, stracciatella, bottarga, filetto di muggine affumicato, pomodorini gialli, basilico.</dd></div>
+          </dl>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ── Il bar ── -->
+    <section class="duo duo--brick" aria-labelledby="bar-titolo">
+      <div>
+        <h2 id="bar-titolo">Passate anche per un aperitivo</h2>
+        <p class="lead">Aperitivi, vini e le birre artigianali del birrificio BAM di Mogoro.</p>
+      </div>
+      <div class="arch"><img class="pos-high" src="foto/tranci-logo-640.webp" srcset="foto/tranci-logo-640.webp 640w, foto/tranci-logo.webp 1440w" sizes="(min-width: 56rem) 34vw, 90vw" width="1440" height="1800" loading="lazy" alt="Tranci di pizza sotto il logo illuminato"></div>
+    </section>
+
+    <!-- ── Dove siamo ── -->
+    <section class="duo duo--flip" id="dove" aria-labelledby="dove-titolo">
+      <div>
+        <h2 id="dove-titolo">Venite a trovarci</h2>
+        <p class="lead">Siamo in via Parpaglia 6, 09170 Oristano, nel centro della città. Cercate l'arco con il nostro logo.</p>
+        <p><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Trigu+Casa+Eleonora+Via+Parpaglia+6+Oristano" target="_blank" rel="noopener">Apri la mappa<span class="sr"> (si apre in una nuova scheda)</span></a></p>
+      </div>
+      <div class="arch"><img src="foto/torre-640.webp" srcset="foto/torre-640.webp 640w, foto/torre.webp 768w" sizes="(min-width: 56rem) 34vw, 90vw" width="768" height="960" loading="lazy" alt="Una nostra pizza davanti alla torre di piazza Roma a Oristano"></div>
+    </section>
+
+    <div class="tiles" aria-hidden="true"></div>
+
+    <!-- ── Prenotazioni: il modulo prepara un messaggio WhatsApp (prenota.js) ── -->
+    <section class="book" id="prenota" aria-labelledby="prenota-titolo">
+      <div class="book__words">
+        <h2 id="prenota-titolo">Teniamo un tavolo per voi</h2>
+        <p class="lead">Diteci quando venite e in quanti siete: si apre WhatsApp con il messaggio pronto e voi premete Invia. Il tavolo è vostro quando vi rispondiamo.</p>
+        <p class="book__call">Preferite parlare? <a href="tel:+393701092494">370 109 2494</a></p>
+        <p class="todo">Bozza: orari da confermare e WhatsApp su questo numero da verificare. Un messaggio inviato arriva davvero al locale.</p>
+        <figure class="preview" hidden>
+          <figcaption>Il messaggio che manderete</figcaption>
+          <p class="preview__bubble" data-preview></p>
+        </figure>
+      </div>
+
+      <div class="book__card">
+        <!-- senza JavaScript resta questo collegamento -->
+        <p class="book__plain"><a class="button" href="https://wa.me/393701092494?text=Salve%2C%20vorrei%20prenotare%20un%20tavolo." target="_blank" rel="noopener">Scriveteci su WhatsApp</a></p>
+        <form class="form" novalidate hidden>
+          <div class="field">
+            <label for="nome">A che nome?</label>
+            <input id="nome" name="nome" type="text" autocomplete="name" required aria-describedby="nome-errore">
+            <p class="field__error" id="nome-errore"></p>
+          </div>
+          <div class="field">
+            <label for="persone">In quanti siete?</label>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Una persona in meno">−</button>
+              <input id="persone" name="persone" type="number" inputmode="numeric" min="1" max="99" value="2" required aria-describedby="persone-errore">
+              <button type="button" data-step="1" aria-label="Una persona in più">+</button>
+            </div>
+            <p class="field__error" id="persone-errore"></p>
+          </div>
+          <div class="form__row">
+            <div class="field">
+              <label for="giorno">Che giorno?</label>
+              <input id="giorno" name="giorno" type="date" required aria-describedby="giorno-errore">
+              <p class="field__error" id="giorno-errore"></p>
+            </div>
+            <div class="field">
+              <label for="ora">A che ora?</label>
+              <input id="ora" name="ora" type="time" required aria-describedby="ora-errore">
+              <p class="field__error" id="ora-errore"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">Qualcosa da sapere? <small>facoltativo</small></label>
+            <textarea id="note" name="note" rows="3" maxlength="400" placeholder="Allergie, un compleanno…"></textarea>
+          </div>
+          <button type="submit" class="button form__send">Apri WhatsApp con la richiesta</button>
+          <p class="form__privacy">Il sito non salva i vostri dati: finiscono solo nel messaggio che mandate voi.</p>
+          <p class="form__done" role="status" data-done></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img class="foot__logo" src="foto/logo.webp" width="640" height="640" loading="lazy" alt="">
+    <p class="foot__bye">A presto, a Casa Eleonora.</p>
+    <p>Via Parpaglia 6, Oristano · <a href="tel:+393701092494">370 109 2494</a></p>
+    <p><a href="https://www.instagram.com/trigucasaeleonora/" target="_blank" rel="noopener">Instagram @trigucasaeleonora<span class="sr"> (si apre in una nuova scheda)</span></a></p>
+    <p class="foot__draft">Bozza non ufficiale preparata da <a href="https://mockly.it" target="_blank" rel="noopener">mockly.it</a></p>
+  </footer>
+
+  <nav class="bar" aria-label="Azioni rapide">
+    <a href="tel:+393701092494">Chiama</a>
+    <a class="bar__main" href="#prenota">Prenota</a>
+    <a href="#dove">Dove siamo</a>
+  </nav>
+  <script src="main.js"></script>
+  <script src="prenota.js"></script>
+</body>
+</html>

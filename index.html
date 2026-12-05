@@ -8,7 +8,6 @@
   <title>Trigu Casa Eleonora — pizzeria a Oristano (bozza)</title>
   <meta name="description" content="Bozza non ufficiale preparata da Mockly. Pizzeria contemporanea e bar in via Parpaglia 6, Oristano.">
   <link rel="icon" href="foto/logo.webp" type="image/webp">
-  <link rel="preload" href="fonts/dm-serif-display-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +25,7 @@
     </div>
     <p class="cover__actions">
       <a class="button" href="#prenota">Prenota un tavolo</a>
-      <a class="button button--line" href="#pizze">Le nostre pizze</a>
+      <a class="button button--line" href="#pizze">Guarda il menu</a>
     </p>
     <!-- la pizza che gira: per aggiungerne una basta un bottone in .spin__thumbs (main.js lo legge) -->
     <div class="spin">
@@ -119,9 +118,9 @@
 
       <div class="menu__card">
         <div class="plates-row">
-          <img class="plate" src="foto/patate-viola-640.webp" width="917" height="1146" loading="lazy" alt="Pizza con base verde e ciuffi viola">
-          <img class="plate" src="foto/prosciutto-640.webp" width="640" height="800" loading="lazy" alt="Una nostra pizza con il prosciutto">
-          <img class="plate" src="foto/melanzane-640.webp" width="1186" height="1483" loading="lazy" alt="Pizza con crema gialla e fette di melanzana">
+          <img class="plate" src="foto/piatto-patate-viola.webp" width="600" height="600" loading="lazy" alt="Pizza con base verde e ciuffi viola">
+          <img class="plate" src="foto/piatto-prosciutto.webp" width="600" height="600" loading="lazy" alt="Una nostra pizza con il prosciutto">
+          <img class="plate" src="foto/piatto-melanzane.webp" width="600" height="600" loading="lazy" alt="Pizza con crema gialla e fette di melanzana">
         </div>
       <div class="menu__cols">
         <div>
@@ -184,10 +183,6 @@
         <p class="lead">Diteci quando venite e in quanti siete: si apre WhatsApp con il messaggio pronto e voi premete Invia. Il tavolo è vostro quando vi rispondiamo.</p>
         <p class="book__call">Preferite parlare? <a href="tel:+393701092494">370 109 2494</a></p>
         <p class="todo">Bozza: orari da confermare e WhatsApp su questo numero da verificare. Un messaggio inviato arriva davvero al locale.</p>
-        <figure class="preview" hidden>
-          <figcaption>Il messaggio che manderete</figcaption>
-          <p class="preview__bubble" data-preview></p>
-        </figure>
       </div>
 
       <div class="book__card">
@@ -229,6 +224,10 @@
           <p class="form__done" role="status" data-done></p>
         </form>
       </div>
+        <figure class="preview" hidden>
+          <figcaption>Il messaggio che manderete</figcaption>
+          <p class="preview__bubble" data-preview></p>
+        </figure>
     </section>
   </main>
 
@@ -240,8 +239,12 @@
     <p class="foot__draft">Bozza non ufficiale preparata da <a href="https://mockly.it" target="_blank" rel="noopener">mockly.it</a></p>
   </footer>
 
+  <!-- il telefono sta a parte, tondo, fuori dalla barra -->
+  <a class="phone" href="tel:+393701092494" aria-label="Chiama il 370 109 2494">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+  </a>
   <nav class="bar" aria-label="Azioni rapide">
-    <a href="tel:+393701092494">Chiama</a>
+    <a href="#pizze">Menu</a>
     <a class="bar__main" href="#prenota">Prenota</a>
     <a href="#dove">Dove siamo</a>
   </nav>

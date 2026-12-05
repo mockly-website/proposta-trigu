@@ -50,35 +50,36 @@ a { color: inherit; text-underline-offset: .2em; }
 .arch .pos-high { object-position: 50% 30%; }
 
 /* ── Copertina: parole a sinistra, a destra la nicchia ad arco con il piatto ── */
-.cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: 1.25rem var(--lato) 3rem; justify-items: center; text-align: center; }
-.cover__logo { width: min(12rem, 52vw); margin-inline: auto; mix-blend-mode: multiply; }
+.cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1rem var(--lato) 3rem; justify-items: center; text-align: center; }
+.cover__logo { width: min(9.5rem, 40vw); margin-inline: auto; mix-blend-mode: multiply; }
 .cover__welcome { font: italic 400 clamp(2.2rem, 5vw, 3.9rem)/1.12 var(--titoli); color: var(--mattone); text-wrap: balance; }
 .cover__what { margin: 1rem auto 0; max-width: 34ch; }
 .cover__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; order: 1; }
 @media (min-width: 60rem) {
-  .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); grid-template-areas: "words spin" "actions spin"; grid-template-rows: auto auto; align-content: center; column-gap: 5vw; row-gap: 2rem; max-width: 82rem; margin-inline: auto; padding-block: 2.5rem 3.5rem; }
+  .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); grid-template-areas: "words spin" "actions spin"; grid-template-rows: auto auto; align-content: center; column-gap: 5vw; row-gap: 2rem; max-width: 82rem; margin-inline: auto; padding-block: 1.75rem 3.5rem; }
   .cover__words { grid-area: words; align-self: end; }
   .cover__actions { grid-area: actions; align-self: start; order: 0; }
   .spin { grid-area: spin; }
+  .spin__plate { width: clamp(18rem, calc(100svh - 31rem), 100%); margin-inline: auto; }
   .cover__logo { width: 17rem; }
 }
 
 /* ── La pizza che gira: il piatto sta fermo, la pizza ruota ── */
 .spin {
-  width: min(100%, 34rem); overflow: hidden; color: var(--calce);
+  width: min(100%, 31rem); overflow: hidden; color: var(--calce);
   background: radial-gradient(120% 70% at 50% 28%, #7a5743 0, var(--parete) 55%, #4a3228 100%);
   border: 10px solid var(--mattone); border-radius: 999px 999px 24px 24px; box-shadow: 0 0 0 4px var(--calce-2), 0 30px 50px -34px #35241c;
-  padding: clamp(3rem, 12vw, 5.5rem) clamp(.75rem, 4vw, 2.25rem) 1.75rem;
+  padding: clamp(2.5rem, 10vw, 3.5rem) clamp(.75rem, 4vw, 2.25rem) 1.5rem;
 }
 .spin__plate { position: relative; aspect-ratio: 1; border-radius: 50%; background: #fffaf2; box-shadow: 0 26px 34px -20px #1c0f09; }
 /* il bordo dipinto, come i piatti alle pareti */
 .spin__plate::before, .spin__plate::after { content: ""; position: absolute; border-radius: 50%; }
 .spin__plate::before {
-  inset: 2%; background: repeating-conic-gradient(var(--mattone) 0 3.5deg, transparent 3.5deg 9deg);
-  -webkit-mask: radial-gradient(closest-side, #0000 91%, #000 92%); mask: radial-gradient(closest-side, #0000 91%, #000 92%);
+  inset: 2.2%; background: repeating-conic-gradient(var(--mattone) 0 2.4deg, transparent 2.4deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, #0000 93.5%, #000 94.5%); mask: radial-gradient(closest-side, #0000 93.5%, #000 94.5%);
 }
-.spin__plate::after { inset: 7.2%; border: 2px solid #3f5560; opacity: .55; }
-.spin__roll { position: absolute; inset: 8.5%; z-index: 1; }
+.spin__plate::after { inset: 6%; border: 2px solid var(--oro); }
+.spin__roll { position: absolute; inset: 8%; z-index: 1; }
 .spin__roll::before { content: ""; position: absolute; inset: 2.5%; border-radius: 50%; box-shadow: 0 10px 20px #35241c99; }
 .spin__pizza { position: relative; width: 100%; height: 100%; animation: giro 28s linear infinite; }
 .spin.is-paused .spin__pizza { animation-play-state: paused; }
@@ -87,8 +88,8 @@ a { color: inherit; text-underline-offset: .2em; }
 @keyframes rotola { from { opacity: 0; transform: translateX(55%) rotate(140deg) scale(.9); } }
 .spin__caption { margin-top: 1.25rem; min-height: 3.4rem; display: grid; place-items: center; text-align: center; font: italic 1.35rem/1.25 var(--titoli); text-wrap: balance; }
 .spin__controls[hidden] { display: none; }
-.spin__thumbs { display: flex; justify-content: center; gap: clamp(.25rem, 1.5vw, .75rem); margin: .75rem 0 1.25rem; }
-.spin__thumb { width: 3.4rem; aspect-ratio: 1; padding: 2px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; flex: 0 1 auto; min-width: 0; }
+.spin__thumbs { display: flex; justify-content: center; gap: clamp(.15rem, 1.5vw, .75rem); margin: .75rem 0 1.25rem; }
+.spin__thumb { width: clamp(2.75rem, 12vw, 3.4rem); aspect-ratio: 1; padding: 2px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; flex: none; }
 .spin__thumb img { width: 100%; }
 .spin__thumb[aria-pressed="true"] { border-color: var(--oro); background: #fffaf2; }
 .spin__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
@@ -125,7 +126,7 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .name__plate { width: min(100%, 26rem); height: auto; }
 .name p { max-width: 40ch; }
 .name > div { position: relative; }
-.ear { position: absolute; right: 0; top: -1rem; width: 3.5rem; color: var(--oro); transform: rotate(14deg); opacity: .8; }
+.ear { position: absolute; right: -3.5rem; top: -1.5rem; width: 3.5rem; color: var(--oro); transform: rotate(14deg); opacity: .8; }
 @media (max-width: 71.99rem) { .ear { display: none; } }
 .name blockquote { margin-top: 2rem; border-top: 2px solid var(--oro); padding-top: 1.5rem; }
 .name blockquote p { font: italic 400 clamp(1.6rem, 3vw, 2.2rem)/1.3 var(--titoli); color: var(--mattone); max-width: 24ch; }
@@ -175,11 +176,11 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .book .lead { margin-inline: auto; }
 .book__call { margin-top: 1rem; }
 .book__call a { display: inline-block; padding: .5rem 0; font: 400 1.8rem var(--titoli); color: var(--oro); }
-.preview { margin: 2rem auto 0; max-width: 24rem; text-align: left; }
+.preview { width: min(100%, 24rem); justify-self: center; text-align: left; }
 .preview[hidden] { display: none; }
 .preview figcaption { font-size: .9375rem; margin-bottom: .5rem; }
 .preview__bubble { background: #e4f4d8; color: #1d2915; border-radius: 4px 18px 18px 18px; padding: 1rem 1.15rem; font-size: 1rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; box-shadow: 0 14px 24px -18px #000; }
-.book__card { background: var(--calce); color: var(--testo); width: min(100%, 33rem); justify-self: center; align-self: start; border: 10px solid var(--mattone); border-radius: clamp(4rem, 22vw, 12rem) clamp(4rem, 22vw, 12rem) 24px 24px; padding: 4rem clamp(1rem, 4vw, 2.25rem) 1.75rem; }
+.book__card { background: var(--calce); color: var(--testo); width: min(100%, 33rem); justify-self: center; align-self: start; border: 10px solid var(--mattone); border-radius: clamp(3rem, 18vw, 9rem) clamp(3rem, 18vw, 9rem) 24px 24px; padding: 4rem clamp(1rem, 4vw, 2.25rem) 1.75rem; }
 .book__plain { text-align: center; }
 .form { display: grid; gap: 1.1rem; }
 .form[hidden] { display: none; }
@@ -202,9 +203,12 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .form__done { font-weight: 600; }
 .form__done:empty { display: none; }
 @media (min-width: 60rem) {
-  .book { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); column-gap: 5vw; align-items: center; padding-inline: max(3rem, calc((100% - 72rem) / 2)); }
+  .book { grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); column-gap: 5vw; row-gap: 2rem; grid-template-areas: "words card" "preview card"; grid-template-rows: auto 1fr; align-items: start; padding-inline: max(3rem, calc((100% - 72rem) / 2)); }
   .book__words { text-align: left; }
-  .book .lead, .preview { margin-inline: 0; }
+  .book .lead { margin-inline: 0; }
+  .book__words { grid-area: words; }
+  .book__card { grid-area: card; }
+  .preview { grid-area: preview; justify-self: start; }
 }
 
 /* ── Piede ── */
@@ -218,13 +222,31 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .bar {
   position: fixed; z-index: 20; left: 50%; transform: translateX(-50%);
   bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
-  width: min(calc(100% - 1.5rem), 28rem);
-  display: grid; grid-template-columns: 1fr 1.25fr 1.15fr; gap: .25rem; padding: .35rem;
+  width: min(calc(100% - 1.5rem), 24rem);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; padding: .35rem;
   background: var(--calce); border: 1px solid #5c403355; border-radius: 99px;
   box-shadow: 0 12px 30px -10px #35241c80;
 }
 .bar a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 99px; font-weight: 700; font-size: 1rem; text-decoration: none; white-space: nowrap; }
 .bar a:hover { background: var(--calce-2); }
-.bar .bar__main { background: var(--mattone); color: var(--calce); }
-.bar .bar__main:hover { background: var(--legno); }
+.bar .bar__main { color: var(--mattone); box-shadow: inset 0 0 0 2px var(--mattone); }
+/* il tasto scelto si riempie; mentre lo si preme diventa dorato */
+.bar a[aria-current="true"] { background: var(--mattone); color: var(--calce); box-shadow: none; }
 .bar a:focus-visible { outline-offset: -5px; }
+@media (max-width: 22.99rem) { .bar a { font-size: .875rem; } }
+
+/* ── Il telefono: sul telefono sta sopra la barra, da schermo largo nell'angolo ── */
+.phone {
+  position: fixed; z-index: 20; right: .9rem; bottom: calc(5.4rem + env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%;
+  background: var(--oro); color: var(--legno); border: 2px solid var(--calce); box-shadow: 0 10px 22px -8px #000a;
+}
+.phone:hover { background: var(--calce); }
+.phone:focus-visible { outline-color: var(--mattone); box-shadow: 0 0 0 6px var(--calce); }
+@media (min-width: 40rem) { .phone { right: 1.25rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 39.99rem) { .foot { padding-bottom: calc(var(--barra) + 5rem); } }
+
+/* ── Tocco: ogni tasto cambia colore mentre lo si preme ── */
+.button:active, .bar a:active, .bar a[aria-current="true"]:active, .stepper button:active { background: var(--oro); border-color: var(--oro); color: var(--legno); box-shadow: none; }
+.phone:active { background: var(--mattone); color: var(--calce); }
+.spin.is-paused [data-pause] { background: var(--oro); border-color: var(--oro); color: var(--legno); }

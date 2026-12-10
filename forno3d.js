@@ -49,7 +49,9 @@ try {
 } catch (e) {
   renderer = null;
 }
-if (renderer) start().catch(() => { oven.classList.remove('is-3d'); });
+// senza 3D si torna alla foto della pizza che gira, al posto del forno fermo
+if (renderer) start().catch(() => { oven.classList.remove('is-3d'); oven.classList.add('no-3d'); });
+else oven.classList.add('no-3d');
 
 async function start() {
   // ── piccoli aiuti ──

@@ -27,12 +27,12 @@
       <a class="button" href="#prenota">Prenota un tavolo</a>
       <a class="button button--line" href="#pizze">Guarda il menu</a>
     </p>
-    <!-- la pizza che gira: per aggiungerne una basta un bottone in .spin__thumbs (main.js lo legge) -->
+    <!-- il forno con la pala: per aggiungere una pizza basta un bottone in .spin__thumbs (forno3d.js lo legge) -->
     <div class="spin">
-      <div class="spin__plate">
-        <div class="spin__roll">
-          <img class="spin__pizza" src="foto/giro-crema.webp" width="900" height="900" fetchpriority="high" alt="Una pizza rossa con ciuffi di crema gialla, vista dall&#39;alto">
-        </div>
+      <!-- il forno in 3D (forno3d.js): la pala porta dentro la pizza cruda e la riporta fuori cotta.
+           Senza WebGL resta questa foto che gira. -->
+      <div class="oven">
+        <img class="spin__pizza" src="foto/giro-crema.webp" width="900" height="900" fetchpriority="high" alt="Una pizza rossa con ciuffi di crema gialla, vista dall&#39;alto">
       </div>
       <p class="spin__caption" aria-live="polite">Pomodoro e crema gialla</p>
       <div class="spin__controls" hidden>
@@ -44,8 +44,8 @@
           <button type="button" class="spin__thumb" aria-pressed="false" data-src="foto/giro-viola.webp" data-caption="Base viola e cozze" data-alt="Una pizza dalla base viola con cozze, vista dall&#39;alto"><img src="foto/giro-viola-144.webp" width="144" height="144" alt="Base viola e cozze"></button>
         </div>
         <div class="spin__buttons">
-          <button type="button" class="button button--light" data-next>Cambia pizza</button>
-          <button type="button" class="button button--ghost" data-pause>Ferma</button>
+          <button type="button" class="button" data-next>Cambia pizza</button>
+          <button type="button" class="button button--line" data-pause>Ferma</button>
         </div>
       </div>
     </div>
@@ -54,57 +54,26 @@
   <div class="tiles" aria-hidden="true"></div>
 
   <main id="contenuto">
-    <!-- ── La sala ── -->
-    <section class="room" aria-labelledby="casa-titolo">
-      <!-- l'arco di piatti, come sulla parete della sala -->
-      <svg class="plates" viewBox="0 0 600 185" aria-hidden="true">
-        <defs>
-          <g id="piatto">
-            <circle r="21" fill="#f5ece0"/>
-            <circle r="15" fill="none" stroke="#99462c" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <circle r="7" fill="#e3b463"/>
-          </g>
-          <g id="piatto2">
-            <circle r="17" fill="#e6d3b8"/>
-            <circle r="11" fill="none" stroke="#3f5560" stroke-width="3"/>
-            <circle r="4" fill="#3f5560"/>
-          </g>
-        </defs>
-        <use href="#piatto" x="32" y="160"/><use href="#piatto2" x="56" y="114"/><use href="#piatto" x="96" y="80"/>
-        <use href="#piatto2" x="143" y="55"/><use href="#piatto" x="192" y="39"/><use href="#piatto2" x="246" y="30"/>
-        <use href="#piatto" x="300" y="27"/><use href="#piatto2" x="354" y="30"/><use href="#piatto" x="408" y="39"/>
-        <use href="#piatto2" x="457" y="55"/><use href="#piatto" x="504" y="80"/><use href="#piatto2" x="544" y="114"/>
-        <use href="#piatto" x="568" y="160"/>
-      </svg>
-      <h2 id="casa-titolo">Entrate, siete a casa</h2>
-      <p class="lead">Archi in mattoni, piatti alle pareti e un bancone di piastrelle decorate. Sedetevi, vi portiamo il menu.</p>
-      <div class="room__photos">
-        <figure>
-          <div class="arch"><img src="foto/ingresso-640.webp" srcset="foto/ingresso-640.webp 640w, foto/ingresso.webp 1440w" sizes="(min-width: 56rem) 30vw, 90vw" width="1440" height="1800" loading="lazy" alt="La porta ad arco con il logo di Trigu Casa Eleonora sul vetro"></div>
-          <figcaption>La nostra porta</figcaption>
-        </figure>
-        <figure>
-          <div class="arch"><img class="pos-low" src="foto/tranci-sala-640.webp" srcset="foto/tranci-sala-640.webp 640w, foto/tranci-sala.webp 1440w" sizes="(min-width: 56rem) 40vw, 120vw" width="1440" height="1440" loading="lazy" alt="Tranci di pizza impilati, dietro la sala con gli archi in mattoni e i piatti alla parete"></div>
-          <figcaption>La sala</figcaption>
-        </figure>
-        <figure>
-          <div class="arch"><img class="pos-bottom" src="foto/bancone-640.webp" srcset="foto/bancone-640.webp 640w, foto/bancone.webp 792w" sizes="(min-width: 56rem) 30vw, 90vw" width="792" height="990" loading="lazy" alt="Una pizza sul tavolo davanti al bancone di piastrelle decorate"></div>
-          <figcaption>Il bancone</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ── Il nome ── -->
-    <section class="name" aria-labelledby="nome-titolo">
-      <img class="plate name__plate" src="foto/mortadella-640.webp" srcset="foto/mortadella-640.webp 640w, foto/mortadella.webp 1198w" sizes="(min-width: 56rem) 36vw, 80vw" width="1198" height="1198" loading="lazy" alt="Una pizza con rose di mortadella tenuta in mano">
-      <div>
-        <h2 id="nome-titolo">Perché ci chiamiamo <em lang="sc">Trigu</em></h2>
-        <p>In sardo <i lang="sc">trigu</i> è il grano. Abbiamo scelto questo nome per celebrare la cultura umana e quella sarda.</p>
-        <svg class="ear" viewBox="0 0 60 220" aria-hidden="true"><path d="M30 218V30" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><ellipse cx="30" cy="20" rx="6" ry="16"/><ellipse cx="19" cy="46" rx="6" ry="14" transform="rotate(-34 19 46)"/><ellipse cx="41" cy="46" rx="6" ry="14" transform="rotate(34 41 46)"/><ellipse cx="19" cy="70" rx="6" ry="14" transform="rotate(-34 19 70)"/><ellipse cx="41" cy="70" rx="6" ry="14" transform="rotate(34 41 70)"/><ellipse cx="19" cy="94" rx="6" ry="14" transform="rotate(-34 19 94)"/><ellipse cx="41" cy="94" rx="6" ry="14" transform="rotate(34 41 94)"/><ellipse cx="19" cy="118" rx="6" ry="14" transform="rotate(-34 19 118)"/><ellipse cx="41" cy="118" rx="6" ry="14" transform="rotate(34 41 118)"/><ellipse cx="19" cy="142" rx="6" ry="14" transform="rotate(-34 19 142)"/><ellipse cx="41" cy="142" rx="6" ry="14" transform="rotate(34 41 142)"/></g></svg>
-        <blockquote>
-          <p>«Se tu potessi capire un singolo chicco di grano, moriresti di meraviglia.»</p>
-          <footer>Martin Lutero, la frase che apre il nostro menu</footer>
-        </blockquote>
+    <!-- ── In breve: dove, quando, contatti (tutto qui, una volta sola) ── -->
+    <section class="info" id="dove" aria-labelledby="info-titolo">
+      <h2 class="sr" id="info-titolo">In breve</h2>
+      <div class="info__card">
+        <div class="info__item">
+          <h3>Dove</h3>
+          <p>Via Parpaglia 6, 09170 Oristano, nel centro. Cercate l'arco con il nostro logo.</p>
+          <a class="info__link" href="https://www.google.com/maps/search/?api=1&amp;query=Trigu+Casa+Eleonora+Via+Parpaglia+6+Oristano" target="_blank" rel="noopener">Apri la mappa<span class="sr"> (si apre in una nuova scheda)</span></a>
+        </div>
+        <div class="info__item">
+          <h3>Quando</h3>
+          <p>Per sapere se siamo aperti oggi, chiamateci.</p>
+          <p class="todo">Bozza: orari da confermare.</p>
+        </div>
+        <div class="info__item">
+          <h3>Contatti</h3>
+          <a class="info__tel" href="tel:+393701092494">370 109 2494</a>
+          <p><a class="info__link" href="#prenota">Prenotate su WhatsApp</a></p>
+          <p><a class="info__link" href="https://www.instagram.com/trigucasaeleonora/" target="_blank" rel="noopener">Instagram @trigucasaeleonora<span class="sr"> (si apre in una nuova scheda)</span></a></p>
+        </div>
       </div>
     </section>
 
@@ -152,26 +121,44 @@
           </dl>
         </div>
       </div>
+      <div class="menu__drinks">
+        <h3>Da bere</h3>
+        <p>Aperitivi, vini e le birre artigianali del birrificio BAM di Mogoro.</p>
+      </div>
       </div>
     </section>
 
-    <!-- ── Il bar ── -->
-    <section class="duo duo--brick" aria-labelledby="bar-titolo">
-      <div>
-        <h2 id="bar-titolo">Passate anche per un aperitivo</h2>
-        <p class="lead">Aperitivi, vini e le birre artigianali del birrificio BAM di Mogoro.</p>
+    <!-- ── La casa: la sala e il perché del nome ── -->
+    <section class="room" id="casa" aria-labelledby="casa-titolo">
+      <h2 id="casa-titolo">Entrate, siete a casa</h2>
+      <p class="lead">Archi in mattoni, piatti alle pareti e un bancone di piastrelle decorate. Sedetevi, vi portiamo il menu.</p>
+      <div class="room__photos">
+        <figure>
+          <div class="arch"><img src="foto/ingresso-640.webp" srcset="foto/ingresso-640.webp 640w, foto/ingresso.webp 1440w" sizes="(min-width: 56rem) 30vw, 90vw" width="1440" height="1800" loading="lazy" alt="La porta ad arco con il logo di Trigu Casa Eleonora sul vetro"></div>
+          <figcaption>La nostra porta</figcaption>
+        </figure>
+        <figure>
+          <div class="arch"><img class="pos-low" src="foto/tranci-sala-640.webp" srcset="foto/tranci-sala-640.webp 640w, foto/tranci-sala.webp 1440w" sizes="(min-width: 56rem) 40vw, 120vw" width="1440" height="1440" loading="lazy" alt="Tranci di pizza impilati, dietro la sala con gli archi in mattoni e i piatti alla parete"></div>
+          <figcaption>La sala</figcaption>
+        </figure>
+        <figure>
+          <div class="arch"><img class="pos-bottom" src="foto/bancone-640.webp" srcset="foto/bancone-640.webp 640w, foto/bancone.webp 792w" sizes="(min-width: 56rem) 30vw, 90vw" width="792" height="990" loading="lazy" alt="Una pizza sul tavolo davanti al bancone di piastrelle decorate"></div>
+          <figcaption>Il bancone</figcaption>
+        </figure>
       </div>
-      <div class="arch"><img class="pos-high" src="foto/tranci-logo-640.webp" srcset="foto/tranci-logo-640.webp 640w, foto/tranci-logo.webp 1440w" sizes="(min-width: 56rem) 34vw, 90vw" width="1440" height="1800" loading="lazy" alt="Tranci di pizza sotto il logo illuminato"></div>
-    </section>
-
-    <!-- ── Dove siamo ── -->
-    <section class="duo duo--flip" id="dove" aria-labelledby="dove-titolo">
-      <div>
-        <h2 id="dove-titolo">Venite a trovarci</h2>
-        <p class="lead">Siamo in via Parpaglia 6, 09170 Oristano, nel centro della città. Cercate l'arco con il nostro logo.</p>
-        <p><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Trigu+Casa+Eleonora+Via+Parpaglia+6+Oristano" target="_blank" rel="noopener">Apri la mappa<span class="sr"> (si apre in una nuova scheda)</span></a></p>
+      <!-- il perché del nome -->
+      <div class="name">
+        <img class="plate name__plate" src="foto/mortadella-640.webp" srcset="foto/mortadella-640.webp 640w, foto/mortadella.webp 1198w" sizes="(min-width: 56rem) 36vw, 80vw" width="1198" height="1198" loading="lazy" alt="Una pizza con rose di mortadella tenuta in mano">
+        <div>
+          <h3 class="name__title">Perché ci chiamiamo <em lang="sc">Trigu</em></h3>
+          <p>In sardo <i lang="sc">trigu</i> è il grano. Abbiamo scelto questo nome per celebrare la cultura umana e quella sarda.</p>
+          <svg class="ear" viewBox="0 0 60 220" aria-hidden="true"><path d="M30 218V30" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><ellipse cx="30" cy="20" rx="6" ry="16"/><ellipse cx="19" cy="46" rx="6" ry="14" transform="rotate(-34 19 46)"/><ellipse cx="41" cy="46" rx="6" ry="14" transform="rotate(34 41 46)"/><ellipse cx="19" cy="70" rx="6" ry="14" transform="rotate(-34 19 70)"/><ellipse cx="41" cy="70" rx="6" ry="14" transform="rotate(34 41 70)"/><ellipse cx="19" cy="94" rx="6" ry="14" transform="rotate(-34 19 94)"/><ellipse cx="41" cy="94" rx="6" ry="14" transform="rotate(34 41 94)"/><ellipse cx="19" cy="118" rx="6" ry="14" transform="rotate(-34 19 118)"/><ellipse cx="41" cy="118" rx="6" ry="14" transform="rotate(34 41 118)"/><ellipse cx="19" cy="142" rx="6" ry="14" transform="rotate(-34 19 142)"/><ellipse cx="41" cy="142" rx="6" ry="14" transform="rotate(34 41 142)"/></g></svg>
+          <blockquote>
+            <p>«Se tu potessi capire un singolo chicco di grano, moriresti di meraviglia.»</p>
+            <footer>Martin Lutero, la frase che apre il nostro menu</footer>
+          </blockquote>
+        </div>
       </div>
-      <div class="arch"><img src="foto/torre-640.webp" srcset="foto/torre-640.webp 640w, foto/torre.webp 768w" sizes="(min-width: 56rem) 34vw, 90vw" width="768" height="960" loading="lazy" alt="Una nostra pizza davanti alla torre di piazza Roma a Oristano"></div>
     </section>
 
     <div class="tiles" aria-hidden="true"></div>
@@ -249,6 +236,7 @@
     <a href="#dove">Dove siamo</a>
   </nav>
   <script src="main.js"></script>
+  <script type="module" src="forno3d.js"></script>
   <script src="prenota.js"></script>
 </body>
 </html>

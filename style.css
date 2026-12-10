@@ -1,4 +1,4 @@
-/* Trigu Casa Eleonora: i colori e le forme della sala (archi, mattoni, piatti, piastrelle) */
+/* Trigu Casa Eleonora: i colori della sala (mattoni, calce, piastrelle) e il forno */
 @font-face { font-family: "DM Serif"; src: url("fonts/dm-serif-display-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "DM Serif"; src: url("fonts/dm-serif-display-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
 @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
@@ -7,7 +7,7 @@
   --calce: #f5ece0;      /* la volta intonacata */
   --calce-2: #ecdfcd;
   --parete: #5c4033;     /* il muro della sala */
-  --mattone: #99462c;    /* gli archi */
+  --mattone: #99462c;    /* i mattoni */
   --legno: #35241c;      /* il pavimento */
   --oro: #e3b463;        /* il cornicione */
   --testo: #35241c;
@@ -42,74 +42,79 @@ a { color: inherit; text-underline-offset: .2em; }
 .button--line { background: transparent; color: var(--testo); }
 .button--line:hover { color: var(--calce); }
 
-/* ── L'arco: la forma di porte e pareti ── */
-.arch { aspect-ratio: 4 / 5; border-radius: 999px 999px 20px 20px; border: 10px solid var(--mattone); overflow: hidden; background: var(--legno); box-shadow: 0 0 0 4px var(--calce-2); }
+/* ── Cornice delle foto ── */
+.arch { aspect-ratio: 4 / 5; border-radius: 20px; border: 6px solid var(--mattone); overflow: hidden; background: var(--legno); box-shadow: 0 0 0 4px var(--calce-2); }
 .arch img { width: 100%; height: 100%; object-fit: cover; }
 .arch .pos-low { object-position: 50% 70%; }
 .arch .pos-bottom { object-position: 50% 90%; }
 .arch .pos-high { object-position: 50% 30%; }
 
-/* ── Copertina: parole a sinistra, a destra la nicchia ad arco con il piatto ── */
-.cover { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1rem var(--lato) 3rem; justify-items: center; text-align: center; }
+/* ── Copertina: logo e parole, sotto il forno, poi i bottoni (uguale su telefono e computer) ── */
+.cover { position: relative; isolation: isolate; background: var(--calce); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1rem var(--lato) 3rem; justify-items: center; text-align: center; }
 .cover__logo { width: min(9.5rem, 40vw); margin-inline: auto; mix-blend-mode: multiply; }
 .cover__welcome { font: italic 400 clamp(2.2rem, 5vw, 3.9rem)/1.12 var(--titoli); color: var(--mattone); text-wrap: balance; }
 .cover__what { margin: 1rem auto 0; max-width: 34ch; }
 .cover__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; order: 1; }
 @media (min-width: 60rem) {
-  .cover { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); grid-template-areas: "words spin" "actions spin"; grid-template-rows: auto auto; align-content: center; column-gap: 5vw; row-gap: 2rem; max-width: 82rem; margin-inline: auto; padding-block: 1.75rem 3.5rem; }
-  .cover__words { grid-area: words; align-self: end; }
-  .cover__actions { grid-area: actions; align-self: start; order: 0; }
-  .spin { grid-area: spin; }
-  .spin__plate { width: clamp(18rem, calc(100svh - 31rem), 100%); margin-inline: auto; }
-  .cover__logo { width: 17rem; }
+  .cover { padding-block: clamp(.75rem, 2.5svh, 1.75rem) 3.5rem; }
+  .cover__logo { width: min(13rem, 18svh); } /* su schermi bassi il logo si stringe e il forno resta in vista */
 }
 
-/* ── La pizza che gira: il piatto sta fermo, la pizza ruota ── */
-.spin {
-  width: min(100%, 31rem); overflow: hidden; color: var(--calce);
-  background: radial-gradient(120% 70% at 50% 28%, #7a5743 0, var(--parete) 55%, #4a3228 100%);
-  border: 10px solid var(--mattone); border-radius: 999px 999px 24px 24px; box-shadow: 0 0 0 4px var(--calce-2), 0 30px 50px -34px #35241c;
-  padding: clamp(2.5rem, 10vw, 3.5rem) clamp(.75rem, 4vw, 2.25rem) 1.5rem;
+/* il fumo del camino (forno3d.js): sale dietro le parole */
+.fumo { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; }
+
+/* ── Il forno e la pala: la pizza esce dal forno e si gira verso di noi ── */
+.spin { width: 100%; max-width: 44rem; margin-top: -2.5rem; } /* il fumo sale dietro le ultime parole */
+.oven {
+  position: relative; aspect-ratio: 4 / 5; margin-inline: calc(-1 * var(--lato));
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent);
 }
-.spin__plate { position: relative; aspect-ratio: 1; border-radius: 50%; background: #fffaf2; box-shadow: 0 26px 34px -20px #1c0f09; }
-/* il bordo dipinto, come i piatti alle pareti */
-.spin__plate::before, .spin__plate::after { content: ""; position: absolute; border-radius: 50%; }
-.spin__plate::before {
-  inset: 2.2%; background: repeating-conic-gradient(var(--mattone) 0 2.4deg, transparent 2.4deg 6deg);
-  -webkit-mask: radial-gradient(closest-side, #0000 93.5%, #000 94.5%); mask: radial-gradient(closest-side, #0000 93.5%, #000 94.5%);
+@media (min-width: 44rem) {
+  /* tutto il forno sta nella prima schermata, sotto le parole: --forno-su (main.js) è dove comincia il forno */
+  .spin { max-width: min(44rem, max(20rem, calc((100svh - var(--forno-su, 24rem)) * .8))); }
+  .oven { margin-inline: auto; }
 }
-.spin__plate::after { inset: 6%; border: 2px solid var(--oro); }
-.spin__roll { position: absolute; inset: 8%; z-index: 1; }
-.spin__roll::before { content: ""; position: absolute; inset: 2.5%; border-radius: 50%; box-shadow: 0 10px 20px #35241c99; }
-.spin__pizza { position: relative; width: 100%; height: 100%; animation: giro 28s linear infinite; }
+.oven canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; } /* il fumo in alto passa sopra le parole senza coprirle al click */
+/* senza WebGL: solo la pizza che gira */
+.spin__pizza { position: absolute; left: 8%; top: 10%; width: 84%; height: auto; animation: giro 28s linear infinite; }
+.oven.is-3d .spin__pizza { display: none; }
+/* dentro il forno la vista si spegne (forno3d.js): resta solo il buio caldo della brace */
 .spin.is-paused .spin__pizza { animation-play-state: paused; }
-.spin__roll.is-new { animation: rotola .6s cubic-bezier(.2, .8, .25, 1); }
 @keyframes giro { to { transform: rotate(360deg); } }
-@keyframes rotola { from { opacity: 0; transform: translateX(55%) rotate(140deg) scale(.9); } }
-.spin__caption { margin-top: 1.25rem; min-height: 3.4rem; display: grid; place-items: center; text-align: center; font: italic 1.35rem/1.25 var(--titoli); text-wrap: balance; }
+.spin__caption { margin-top: .25rem; min-height: 3.4rem; display: grid; place-items: center; text-align: center; font: italic 1.35rem/1.25 var(--titoli); text-wrap: balance; }
 .spin__controls[hidden] { display: none; }
 .spin__thumbs { display: flex; justify-content: center; gap: clamp(.15rem, 1.5vw, .75rem); margin: .75rem 0 1.25rem; }
 .spin__thumb { width: clamp(2.75rem, 12vw, 3.4rem); aspect-ratio: 1; padding: 2px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; flex: none; }
 .spin__thumb img { width: 100%; }
-.spin__thumb[aria-pressed="true"] { border-color: var(--oro); background: #fffaf2; }
+.spin__thumb[aria-pressed="true"] { border-color: var(--mattone); background: #fffaf2; }
 .spin__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
-.button--light { background: var(--calce); border-color: var(--calce); color: var(--testo); }
-.button--light:hover { background: var(--oro); border-color: var(--oro); }
-.button--ghost { background: transparent; border-color: var(--calce); color: var(--calce); }
-.button--ghost:hover { background: var(--legno); border-color: var(--calce); }
-/* chi chiede meno movimento: pizza ferma, resta il cambio */
+/* chi chiede meno movimento: pizza ferma fuori dal forno, resta il cambio */
 @media (prefers-reduced-motion: reduce) {
-  .spin__pizza, .spin__roll.is-new { animation: none; }
+  .spin__pizza { animation: none; }
   .spin [data-pause] { display: none; }
 }
 
 /* le piastrelle vere del bancone */
 .tiles { height: clamp(4.5rem, 9vw, 7.5rem); background: url("foto/piastrelle.webp") center / auto 100% repeat-x; border-block: 6px solid var(--mattone); }
 
-/* ── La sala ── */
+/* ── In breve: dove, quando, contatti in un solo foglio ── */
+.info { padding: 0 var(--lato) 4.5rem; }
+.info__card { max-width: 68rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); background: #fffaf2; border-radius: 28px; outline: 2px solid var(--oro); outline-offset: -10px; box-shadow: 0 24px 40px -30px #35241c99; }
+.info__item { padding: 2rem clamp(1.25rem, 4vw, 2.25rem); text-align: center; }
+.info__item + .info__item { border-top: 2px dotted #99462c55; }
+.info h3 { font: italic 400 2rem/1.2 var(--titoli); color: var(--mattone); margin-bottom: .5rem; }
+.info p { max-width: 30ch; margin-inline: auto; }
+.info .todo { margin-top: .75rem; }
+.info__link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--mattone); }
+.info__tel { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.9rem var(--titoli); text-decoration: none; }
+@media (min-width: 56rem) {
+  .info__card { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .info__item + .info__item { border-top: 0; border-left: 2px dotted #99462c55; }
+}
+
+/* ── La casa: la sala, poi il perché del nome ── */
 .room { background: var(--parete); color: var(--calce); text-align: center; padding: 3rem var(--lato) 4.5rem; }
-.plates { display: block; width: min(100%, 38rem); height: auto; margin: 0 auto 1.25rem; }
 .room .lead { margin: 0 auto 3rem; }
 .room__photos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 70rem; margin-inline: auto; }
 .room figure { width: min(100%, 24rem); margin-inline: auto; }
@@ -120,18 +125,22 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
   .room figure:nth-child(2) { transform: translateY(-2rem); }
 }
 
-/* ── Il nome ── */
+/* il nome, dentro la casa (sfondo scuro) */
 .plate { aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 8px solid #fffaf2; box-shadow: 0 0 0 2px var(--oro), 0 18px 30px -18px #35241c99; background: var(--legno); }
-.name { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 4.5rem var(--lato); max-width: 76rem; margin-inline: auto; justify-items: center; }
+.name { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; margin: 5rem auto 0; padding-top: 4rem; border-top: 2px solid #e3b46366; max-width: 70rem; justify-items: center; }
+.name__title { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 1rem; }
 .name__plate { width: min(100%, 26rem); height: auto; }
-.name p { max-width: 40ch; }
+.name p { max-width: 40ch; margin-inline: auto; }
 .name > div { position: relative; }
 .ear { position: absolute; right: -3.5rem; top: -1.5rem; width: 3.5rem; color: var(--oro); transform: rotate(14deg); opacity: .8; }
 @media (max-width: 71.99rem) { .ear { display: none; } }
 .name blockquote { margin-top: 2rem; border-top: 2px solid var(--oro); padding-top: 1.5rem; }
-.name blockquote p { font: italic 400 clamp(1.6rem, 3vw, 2.2rem)/1.3 var(--titoli); color: var(--mattone); max-width: 24ch; }
+.name blockquote p { font: italic 400 clamp(1.6rem, 3vw, 2.2rem)/1.3 var(--titoli); color: var(--oro); max-width: 24ch; }
 .name blockquote footer { margin-top: .75rem; font-size: 1rem; }
-@media (min-width: 56rem) { .name { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; column-gap: 6vw; } }
+@media (min-width: 56rem) {
+  .name { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; column-gap: 6vw; text-align: left; }
+  .name p { margin-inline: 0; }
+}
 
 /* ── Le pizze: il foglio del menu sulle piastrelle in penombra ── */
 .menu { background: linear-gradient(#35241ceb, #35241ceb), url("foto/piastrelle.webp") top center / auto 9rem; padding: 4.5rem clamp(.75rem, 4vw, 4rem); text-align: center; }
@@ -139,7 +148,7 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .menu .lead { margin-inline: auto; }
 .todo { display: inline-block; margin-top: 1.25rem; padding: .5rem .9rem; border: 2px dashed currentColor; border-radius: 12px; font-size: .9375rem; }
 .menu__card {
-  max-width: 68rem; margin-inline: auto; background: var(--calce); border-radius: clamp(3rem, 18vw, 14rem) clamp(3rem, 18vw, 14rem) 24px 24px;
+  max-width: 68rem; margin-inline: auto; background: var(--calce); border-radius: 28px;
   outline: 2px solid var(--oro); outline-offset: -12px; padding: 0 clamp(1.5rem, 5vw, 3.5rem) 2.5rem; box-shadow: 0 40px 60px -40px #000;
 }
 .plates-row { display: flex; justify-content: center; align-items: center; transform: translateY(-3rem); margin-bottom: -1rem; }
@@ -157,18 +166,8 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .menu dt { font: 400 1.45rem/1.2 var(--titoli); display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; }
 .menu dt small { font: 600 .8125rem var(--corpo); background: var(--oro); border-radius: 99px; padding: .05rem .65rem; }
 .menu dd { font-size: 1rem; line-height: 1.55; margin-top: .25rem; }
-
-/* ── Bar e dove siamo ── */
-.duo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 4.5rem var(--lato); justify-items: center; text-align: center; }
-.duo .lead { margin: 0 auto 1.75rem; }
-.duo .arch { width: min(100%, 26rem); }
-.duo--brick { background: var(--mattone); color: var(--calce); }
-.duo--brick .arch { border-color: var(--calce); box-shadow: none; }
-@media (min-width: 56rem) {
-  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; column-gap: 6vw; padding-inline: max(var(--lato), calc((100% - 70rem) / 2)); text-align: left; }
-  .duo .lead { margin-inline: 0; }
-  .duo--flip .arch { order: -1; }
-}
+.menu__drinks { margin-top: 2rem; padding-top: 2rem; border-top: 2px solid var(--oro); }
+.menu__drinks p { max-width: 40ch; margin-inline: auto; }
 
 /* ── Prenotazioni ── */
 .book { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; background: var(--parete); color: var(--calce); padding: 4.5rem clamp(1rem, 5vw, 5rem); }
@@ -180,7 +179,7 @@ button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
 .preview[hidden] { display: none; }
 .preview figcaption { font-size: .9375rem; margin-bottom: .5rem; }
 .preview__bubble { background: #e4f4d8; color: #1d2915; border-radius: 4px 18px 18px 18px; padding: 1rem 1.15rem; font-size: 1rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; box-shadow: 0 14px 24px -18px #000; }
-.book__card { background: var(--calce); color: var(--testo); width: min(100%, 33rem); justify-self: center; align-self: start; border: 10px solid var(--mattone); border-radius: clamp(3rem, 18vw, 9rem) clamp(3rem, 18vw, 9rem) 24px 24px; padding: 4rem clamp(1rem, 4vw, 2.25rem) 1.75rem; }
+.book__card { background: var(--calce); color: var(--testo); width: min(100%, 33rem); justify-self: center; align-self: start; border: 6px solid var(--mattone); border-radius: 28px; padding: 2.25rem clamp(1rem, 4vw, 2.25rem) 1.75rem; }
 .book__plain { text-align: center; }
 .form { display: grid; gap: 1.1rem; }
 .form[hidden] { display: none; }

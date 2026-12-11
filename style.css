@@ -49,7 +49,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .arch .pos-bottom { object-position: 50% 90%; }
 .arch .pos-high { object-position: 50% 30%; }
 
-/* ── Copertina: logo e parole, sotto il forno, poi i bottoni (uguale su telefono e computer) ── */
+/* ── Copertina: logo e parole, sotto la pizza che gira, poi i bottoni (uguale su telefono e computer) ── */
 .cover { position: relative; isolation: isolate; background: var(--calce); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1rem var(--lato) 3rem; justify-items: center; text-align: center; }
 .cover__logo { width: min(9.5rem, 40vw); margin-inline: auto; mix-blend-mode: multiply; }
 .cover__welcome { font: italic 400 clamp(2.2rem, 5vw, 3.9rem)/1.12 var(--titoli); color: var(--mattone); text-wrap: balance; }
@@ -57,34 +57,31 @@ a { color: inherit; text-underline-offset: .2em; }
 .cover__actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; order: 1; }
 @media (min-width: 60rem) {
   .cover { padding-block: clamp(.75rem, 2.5svh, 1.75rem) 3.5rem; }
-  .cover__logo { width: min(13rem, 18svh); } /* su schermi bassi il logo si stringe e il forno resta in vista */
+  .cover__logo { width: min(13rem, 18svh); } /* su schermi bassi il logo si stringe e la pizza resta in vista */
 }
 
-/* il fumo del camino (forno3d.js): sale dietro le parole */
-.fumo { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; }
-
-/* ── Il forno e la pala: la pizza esce dal forno e si gira verso di noi ── */
-.spin { width: 100%; max-width: 44rem; margin-top: -2.5rem; } /* il fumo sale dietro le ultime parole */
-.oven {
-  position: relative; aspect-ratio: 4 / 5; margin-inline: calc(-1 * var(--lato));
-  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent);
-}
+/* ── La pizza che gira: il piatto sta fermo, la pizza ruota ── */
+.spin { width: 100%; max-width: 30rem; }
 @media (min-width: 44rem) {
-  /* tutto il forno sta nella prima schermata, sotto le parole: --forno-su (main.js) è dove comincia il forno */
-  .spin { max-width: min(44rem, max(20rem, calc((100svh - var(--forno-su, 24rem)) * .8))); }
-  .oven { margin-inline: auto; }
+  /* il piatto sta nella prima schermata, sotto le parole: --piatto-su (main.js) è dove comincia */
+  .spin { max-width: min(30rem, max(17rem, calc(100svh - var(--piatto-su, 24rem) - 1.5rem))); }
 }
-.oven canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; } /* il fumo in alto passa sopra le parole senza coprirle al click */
-/* senza WebGL: solo la pizza che gira */
-.spin__pizza { position: absolute; left: 8%; top: 10%; width: 84%; height: auto; animation: giro 28s linear infinite; }
-.oven__attesa { position: absolute; inset: 0; width: 100%; height: 100%; }
-.spin__pizza { display: none; }
-.oven.no-3d .spin__pizza { display: block; }
-.oven.is-3d .oven__attesa, .oven.no-3d .oven__attesa { display: none; }
-/* dentro il forno la vista si spegne (forno3d.js): resta solo il buio caldo della brace */
+.spin__plate { position: relative; aspect-ratio: 1; border-radius: 50%; background: #fffaf2; box-shadow: 0 0 0 2px var(--oro), 0 26px 34px -22px #35241c99; }
+/* il bordo dipinto, come i piatti alle pareti */
+.spin__plate::before, .spin__plate::after { content: ""; position: absolute; border-radius: 50%; }
+.spin__plate::before {
+  inset: 2.2%; background: repeating-conic-gradient(var(--mattone) 0 2.4deg, transparent 2.4deg 6deg);
+  -webkit-mask: radial-gradient(closest-side, #0000 93.5%, #000 94.5%); mask: radial-gradient(closest-side, #0000 93.5%, #000 94.5%);
+}
+.spin__plate::after { inset: 6%; border: 2px solid var(--oro); }
+.spin__roll { position: absolute; inset: 8%; z-index: 1; }
+.spin__roll::before { content: ""; position: absolute; inset: 2.5%; border-radius: 50%; box-shadow: 0 10px 20px #35241c99; }
+.spin__pizza { position: relative; width: 100%; height: 100%; animation: giro 28s linear infinite; }
 .spin.is-paused .spin__pizza { animation-play-state: paused; }
+.spin__roll.is-new { animation: rotola .6s cubic-bezier(.2, .8, .25, 1); }
 @keyframes giro { to { transform: rotate(360deg); } }
-.spin__caption { margin-top: .25rem; min-height: 3.4rem; display: grid; place-items: center; text-align: center; font: italic 1.35rem/1.25 var(--titoli); text-wrap: balance; }
+@keyframes rotola { from { opacity: 0; transform: translateX(55%) rotate(140deg) scale(.9); } }
+.spin__caption { margin-top: 1.25rem; min-height: 3.4rem; display: grid; place-items: center; text-align: center; font: italic 1.35rem/1.25 var(--titoli); text-wrap: balance; }
 .spin__controls[hidden] { display: none; }
 .spin__thumbs { display: flex; justify-content: center; gap: clamp(.15rem, 1.5vw, .75rem); margin: .75rem 0 1.25rem; }
 .spin__thumb { width: clamp(2.75rem, 12vw, 3.4rem); aspect-ratio: 1; padding: 2px; border-radius: 50%; border: 2px solid transparent; background: none; cursor: pointer; flex: none; }
@@ -92,9 +89,9 @@ a { color: inherit; text-underline-offset: .2em; }
 .spin__thumb[aria-pressed="true"] { border-color: var(--mattone); background: #fffaf2; }
 .spin__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
 button.button { font: 600 1.0625rem var(--corpo); cursor: pointer; }
-/* chi chiede meno movimento: pizza ferma fuori dal forno, resta il cambio */
+/* chi chiede meno movimento: pizza ferma, resta il cambio */
 @media (prefers-reduced-motion: reduce) {
-  .spin__pizza { animation: none; }
+  .spin__pizza, .spin__roll.is-new { animation: none; }
   .spin [data-pause] { display: none; }
 }
 

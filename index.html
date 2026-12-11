@@ -27,14 +27,12 @@
       <a class="button" href="#prenota">Prenota un tavolo</a>
       <a class="button button--line" href="#pizze">Guarda il menu</a>
     </p>
-    <!-- il forno con la pala: per aggiungere una pizza basta un bottone in .spin__thumbs (forno3d.js lo legge) -->
+    <!-- la pizza che gira: per aggiungerne una basta un bottone in .spin__thumbs (main.js lo legge) -->
     <div class="spin">
-      <!-- il forno in 3D (forno3d.js): la pala porta dentro la pizza cruda e la riporta fuori cotta.
-           Finché il 3D non è pronto si vede il suo primo fotogramma (foto/forno-attesa.webp);
-           senza WebGL resta la foto della pizza che gira. -->
-      <div class="oven">
-        <img class="oven__attesa" src="foto/forno-attesa.webp" width="880" height="1100" fetchpriority="high" alt="Un forno a legna in mattoni, con la pala e una pizza da infornare">
-        <img class="spin__pizza" src="foto/giro-crema.webp" width="900" height="900" loading="lazy" alt="Una pizza rossa con ciuffi di crema gialla, vista dall&#39;alto">
+      <div class="spin__plate">
+        <div class="spin__roll">
+          <img class="spin__pizza" src="foto/giro-crema.webp" width="900" height="900" fetchpriority="high" alt="Una pizza rossa con ciuffi di crema gialla, vista dall&#39;alto">
+        </div>
       </div>
       <p class="spin__caption" aria-live="polite">Pomodoro e crema gialla</p>
       <div class="spin__controls" hidden>
@@ -238,7 +236,6 @@
     <a href="#dove">Dove siamo</a>
   </nav>
   <script src="main.js"></script>
-  <script type="module" src="forno3d.js"></script>
   <script src="prenota.js"></script>
 </body>
 </html>
